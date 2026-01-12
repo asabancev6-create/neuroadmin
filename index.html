@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>NeuroCoin</title>
+    <!-- Official Telegram Web App script -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Orbitron for numbers/headers (Sci-fi look) and Rajdhani for UI text -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --safe-bottom: env(safe-area-inset-bottom, 20px);
+        --neon-cyan: #00f2ff;
+        --premium-gold: #fbbf24;
+        
+        /* NEON (Default) Theme Colors for Aurora BG */
+        --aurora-color-1: #022c43;
+        --aurora-color-2: #053f5e;
+        --aurora-color-3: #115173;
+        --aurora-color-4: #08203e;
+        --aurora-color-5: #508991;
+      }
+      
+      body.theme-gold {
+        --aurora-color-1: #291a05;
+        --aurora-color-2: #422006;
+        --aurora-color-3: #58330d;
+        --aurora-color-4: #2b1103;
+        --aurora-color-5: #7b450f;
+      }
+      
+      body.theme-matrix {
+        --aurora-color-1: #00140c;
+        --aurora-color-2: #002919;
+        --aurora-color-3: #031812;
+        --aurora-color-4: #0c1a14;
+        --aurora-color-5: #003b25;
+      }
+
+      body.theme-violet {
+        --aurora-color-1: #240b36;
+        --aurora-color-2: #3d1052;
+        --aurora-color-3: #5c2a9d;
+        --aurora-color-4: #1d0f2f;
+        --aurora-color-5: #824ab7;
+      }
+      
+      body.theme-light {
+        --aurora-color-1: #e0f7fa;
+        --aurora-color-2: #b2ebf2;
+        --aurora-color-3: #ffffff;
+        --aurora-color-4: #e1f5fe;
+        --aurora-color-5: #f0f9ff;
+        color: #0c1a3e; /* Dark text for light theme */
+      }
+      
+      body.theme-light .text-white { color: #0c1a3e; }
+      body.theme-light .text-slate-400 { color: #556285; }
+      body.theme-light .text-slate-500 { color: #6e7a9c; }
+      body.theme-light .glass-premium {
+        background: rgba(255, 255, 255, 0.6);
+        border-color: rgba(0, 0, 0, 0.08);
+      }
+       body.theme-light .btn-glass {
+          --shadow-color: rgba(0, 0, 0, 0.1);
+          background: rgba(255, 255, 255, 0.7);
+          color: #37474f;
+          border-color: rgba(0, 0, 0, 0.1);
+      }
+
+      body {
+        font-family: 'Rajdhani', sans-serif;
+        background-color: #000;
+        color: #ffffff;
+        overflow: hidden;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+      
+      .font-display { font-family: 'Orbitron', sans-serif; }
+
+      /* Premium Glass Effect */
+      .glass-premium {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      }
+      
+      /* Gradient Text Utility */
+      .text-gradient-cyan {
+          background: linear-gradient(to right, #ffffff, #99f6ff);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+      }
+      body.theme-light .text-gradient-cyan {
+          background: linear-gradient(to right, #0c1a3e, #007b8a);
+          -webkit-background-clip: text;
+      }
+
+      /* --- NEW PREMIUM GLASS BUTTONS --- */
+      .btn-glass {
+        position: relative;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        border-radius: 0.75rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        color: #cbd5e1;
+        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2), inset 0 1px 1px rgba(255,255,255,0.08);
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .btn-glass:hover:not(:disabled) {
+        transform: translateY(-2px);
+        background: rgba(255, 255, 255, 0.1);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      }
+      .btn-glass:active:not(:disabled) {
+        transform: translateY(0px) scale(0.97);
+        background: rgba(0, 0, 0, 0.1);
+        box-shadow: inset 0 2px 5px rgba(0,0,0,0.3);
+      }
+      .btn-glass:disabled {
+        filter: grayscale(0.8);
+        opacity: 0.4;
+        cursor: not-allowed;
+        box-shadow: none;
+        transform: none;
+      }
+
+      .btn-glass-cyan {
+        border-color: rgba(34, 211, 238, 0.3);
+        color: #67e8f9;
+        text-shadow: 0 0 5px rgba(34,211,238,0.5);
+      }
+      .btn-glass-cyan:hover:not(:disabled) { box-shadow: 0 8px 20px rgba(34,211,238,0.1), 0 0 15px rgba(34,211,238,0.2); }
+
+      .btn-glass-pink {
+        border-color: rgba(232, 121, 249, 0.3);
+        color: #f472b6;
+        text-shadow: 0 0 5px rgba(232,121,249,0.5);
+      }
+      .btn-glass-pink:hover:not(:disabled) { box-shadow: 0 8px 20px rgba(232,121,249,0.1), 0 0 15px rgba(232,121,249,0.2); }
+
+      .btn-glass-gold {
+        border-color: rgba(250, 204, 21, 0.4);
+        color: #facc15;
+        text-shadow: 0 0 5px rgba(250,204,21,0.5);
+      }
+      .btn-glass-gold:hover:not(:disabled) { box-shadow: 0 8px 20px rgba(250,204,21,0.1), 0 0 15px rgba(250,204,21,0.2); }
+
+      /* Holo Card Effect with Shimmer */
+      .holo-card { position: relative; background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.05); box-shadow: 0 10px 20px rgba(0,0,0,0.3); overflow: hidden; }
+      .holo-card::before { content: ''; position: absolute; top: 0; left: -150%; width: 100%; height: 100%; background: linear-gradient(110deg, transparent 40%, rgba(255, 255, 255, 0.1) 50%, transparent 60%); transform: skewX(-25deg); transition: left 0.7s; }
+      .holo-card:hover::before { left: 150%; }
+
+      /* Animations */
+      .animate-slide-up { animation: slide-up 0.3s ease-out; }
+      @keyframes slide-up { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+      @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes pulse-bright { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.3); } }
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      
+      /* --- DYNAMIC AURORA BACKGROUND --- */
+      @keyframes aurora { 0% { transform: translate(var(--x-1), var(--y-1)) } 25% { transform: translate(var(--x-2), var(--y-2)) } 50% { transform: translate(var(--x-3), var(--y-3)) } 75% { transform: translate(var(--x-4), var(--y-4)) } 100% { transform: translate(var(--x-1), var(--y-1)) } }
+      .aurora-bg { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: -1; background: #000; overflow: hidden; }
+      .aurora-bg::before, .aurora-bg::after { content: ''; position: absolute; top: 50%; left: 50%; width: 150vmax; height: 150vmax; background-image: radial-gradient(ellipse at center, var(--aurora-color-1) 0%, transparent 40%), radial-gradient(ellipse at center, var(--aurora-color-2) 0%, transparent 40%), radial-gradient(ellipse at center, var(--aurora-color-3) 0%, transparent 40%), radial-gradient(ellipse at center, var(--aurora-color-4) 0%, transparent 40%), radial-gradient(ellipse at center, var(--aurora-color-5) 0%, transparent 40%); background-blend-mode: screen; animation: aurora 20s linear infinite alternate; will-change: transform; transform-origin: center center; opacity: 0.5; transition: filter 0.5s ease-out; }
+      body.theme-light .aurora-bg::before, body.theme-light .aurora-bg::after { background-blend-mode: normal; opacity: 0.8; }
+      .aurora-bg.flash::before, .aurora-bg.flash::after { filter: brightness(1.8) saturate(1.5); }
+      .aurora-bg::before { --x-1: 50vmin; --y-1: 50vmin; --x-2: 0vmin; --y-2: -50vmin; --x-3: -50vmin; --y-3: 0vmin; --x-4: -20vmin; --y-4: 50vmin; }
+      .aurora-bg::after { --x-1: -50vmin; --y-1: -50vmin; --x-2: 0vmin; --y-2: 50vmin; --x-3: 50vmin; --y-3: 0vmin; --x-4: 20vmin; --y-4: -50vmin; animation-direction: alternate-reverse; }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@tonconnect/ui-react": "https://esm.sh/@tonconnect/ui-react@^2.3.1",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.35.0",
+    "socket.io-client": "https://esm.sh/socket.io-client@^4.8.3",
+    "vite": "https://esm.sh/vite@^7.3.1",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2",
+    "express": "https://esm.sh/express@^5.2.1",
+    "http": "https://esm.sh/http@^0.0.1-security",
+    "socket.io": "https://esm.sh/socket.io@^4.8.3",
+    "path": "https://esm.sh/path@^0.12.7",
+    "url": "https://esm.sh/url@^0.11.4",
+    "fs": "https://esm.sh/fs@^0.0.1-security",
+    "mongoose": "https://esm.sh/mongoose@^9.1.2",
+    "redis": "https://esm.sh/redis@^5.10.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
